@@ -159,7 +159,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 40px 20px;
+            padding: 40px 20px 75px 20px;
             color: #ffffff;
             text-align: center;
             z-index: 2;
@@ -219,6 +219,42 @@
             letter-spacing: 2px;
             color: rgba(255, 255, 255, 0.95);
             direction: ltr;
+        }
+
+        /* مؤشر السحب للأسفل في أسفل البانر الرئيسي */
+        .scroll-down-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            animation: floatDown 1.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .scroll-down-arrow {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        @keyframes floatDown {
+            0%, 100% {
+                transform: translate(-50%, 0);
+                opacity: 0.85;
+            }
+            50% {
+                transform: translate(-50%, 6px);
+                opacity: 1;
+            }
         }
 
         /* قسم العد التنازلي */
@@ -713,6 +749,14 @@
                     <div class="banner-divider"></div>
                     <div class="wedding-day">يوم الجمعة</div>
                     <div class="wedding-date-num">18.12.2026</div>
+                </div>
+
+                <!-- مؤشر السحب للأسفل -->
+                <div class="scroll-down-indicator">
+                    <span>اسحب للأسفل</span>
+                    <svg class="scroll-down-arrow" viewBox="0 0 24 24">
+                        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/>
+                    </svg>
                 </div>
             </div>
 
