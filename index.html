@@ -7,7 +7,7 @@
     <!-- خط Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -30,7 +30,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
-            font-weight: 300 !important;
+            font-weight: 300;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -154,12 +154,17 @@
         .hero-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(0, 0, 0, 0.25);
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.22) 0%,
+                rgba(0, 0, 0, 0.25) 75%,
+                rgba(0, 0, 0, 0.55) 100%
+            );
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 40px 20px 75px 20px;
+            padding: 40px 20px 85px 20px;
             color: #ffffff;
             text-align: center;
             z-index: 2;
@@ -224,32 +229,35 @@
         /* مؤشر السحب للأسفل في أسفل البانر الرئيسي */
         .scroll-down-indicator {
             position: absolute;
-            bottom: 20px;
+            bottom: 18px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 3;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
-            color: rgba(255, 255, 255, 0.92);
-            font-size: 0.85rem;
+            gap: 2px;
+            padding: 4px 10px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
             letter-spacing: 0.5px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-            animation: floatDown 1.8s ease-in-out infinite;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+            animation: floatDown 1.7s ease-in-out infinite;
             pointer-events: none;
         }
 
         .scroll-down-arrow {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
+            width: 22px;
+            height: 22px;
+            fill: #ffffff;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
         }
 
         @keyframes floatDown {
             0%, 100% {
                 transform: translate(-50%, 0);
-                opacity: 0.85;
+                opacity: 0.95;
             }
             50% {
                 transform: translate(-50%, 6px);
@@ -511,7 +519,7 @@
             align-items: flex-start;
             gap: 8px;
             overflow-x: auto;
-            padding: 10px 5px 20px 5px;
+            padding: 10px 5px 16px 5px;
             scrollbar-width: none;
         }
 
@@ -577,28 +585,44 @@
             white-space: nowrap;
         }
 
-        .scroll-hint-text {
-            text-align: center;
-            font-size: 0.85rem;
-            color: #aa9275;
-            margin-top: 12px;
-            letter-spacing: 1px;
-        }
-
         /* قسم التنويه والخصوصية أسفل برنامج الحفل */
         .etiquette-section {
-            margin-top: 28px;
-            padding: 18px 12px 8px 12px;
+            margin-top: 12px;
+            padding: 14px 14px 8px 14px;
             text-align: center;
         }
 
         .hayyakum-note-img {
-            width: 240px;
-            max-width: 85%;
+            width: 165px;
+            max-width: 65%;
             height: auto;
-            margin: 0 auto 16px auto;
+            margin: 0 auto 10px auto;
             display: block;
             opacity: 0.92;
+        }
+
+        .etiquette-children-text {
+            font-size: 0.9rem;
+            color: #3b352e;
+            margin: 0 auto 18px auto;
+            line-height: 1.6;
+        }
+
+        .etiquette-divider {
+            width: 65%;
+            max-width: 220px;
+            height: 1px;
+            background-color: #e3d5d8;
+            border: none;
+            margin: 0 auto 18px auto;
+        }
+
+        .etiquette-no-photo-title {
+            font-size: 1rem;
+            font-weight: 700 !important;
+            color: var(--button-pink-hover);
+            margin: 0 auto 8px auto;
+            line-height: 1.6;
         }
 
         .etiquette-main-text {
@@ -606,16 +630,14 @@
             color: #5a524a;
             line-height: 1.85;
             max-width: 375px;
-            margin: 0 auto 12px auto;
-            text-align: justify;
-            text-align-last: justify;
-            text-justify: inter-word;
+            margin: 0 auto 14px auto;
+            text-align: center;
         }
 
         .etiquette-gift-text {
             font-size: 0.92rem;
             color: var(--button-pink-hover);
-            line-height: 1.6;
+            line-height: 1.7;
             margin: 0 auto;
         }
 
@@ -882,27 +904,30 @@
                         <div class="program-label-text">زفة المعرس</div>
                     </div>
 
-                    <!-- 4. المغادرة 9:00 -->
+                    <!-- 4. المغادرة 8:00 -->
                     <div class="program-card">
                         <div class="program-oval-icon">
                             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
                         </div>
-                        <div class="program-time-text">9:00</div>
+                        <div class="program-time-text">8:00</div>
                         <div class="program-label-text">المغادرة</div>
                     </div>
                 </div>
 
-                <div class="scroll-hint-text">&rarr; اسحب لرؤية المزيد &larr;</div>
+                <div class="floral-divider-container">
+                    <img src="assets/floral-divider.png" alt="فاصل وردي" class="floral-divider-img">
+                </div>
 
                 <!-- قسم الترحيب والخصوصية -->
                 <div class="etiquette-section">
                     <img src="assets/hayyakum-note.png" alt="حياكم الله وملاحظات الحفل" class="hayyakum-note-img">
+                    <p class="etiquette-children-text">الرجاء عدم اصطحاب الأطفال والعاملات</p>
+                    <hr class="etiquette-divider">
+                    <p class="etiquette-no-photo-title">يُمنع التصوير</p>
                     <p class="etiquette-main-text">
-                        حرصاً على راحتكم وخصوصيتكم، نرجو أن تكون الدعوة مقتصرة<br>
-                        عليكم دون اصطحاب الأطفال أو العاملات، كما نلتمس منكم عدم<br>
-                        التصوير طوال الحفل لنبقى جميعاً في قلب الفرحة وبأمان وخصوصية
+                        وحرصاً على خصوصية الجميع، نرجو منكنّ عدم التصوير طوال الحفل، لتبقى لحظات فرحتنا ذكرى جميلة في القلوب.
                     </p>
-                    <p class="etiquette-gift-text">حضوركم هو أجمل هدية</p>
+                    <p class="etiquette-gift-text">حضوركنّ يسعدنا، وتفهّمكنّ محل تقديرنا</p>
                 </div>
 
                 <!-- الشعار مع تاريخ الحفل في نهاية الصفحة -->
