@@ -1039,27 +1039,31 @@
             }
         }, 1000);
 
+        /* إضافة الحدث إلى التقويم: الجمعة 18 ديسمبر 2026 من 5:00 مساءً إلى 8:00 مساءً */
         function addToCalendar() {
-            const icsData = 
-`BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Wedding Invitation//Hareb and Maitha
-BEGIN:VEVENT
-SUMMARY:حفل زفاف حارب وميثه
-DESCRIPTION:نتشرف بدعوتكم لحضور حفل زفاف حارب وميثه في قاعة الخبيصي 1B.
-LOCATION:قاعة الخبيصي 1B - https://maps.app.goo.gl/z57rX39xFPxHVwha6?g_st=iw
-DTSTART:20261218T130000Z
-DTEND:20261218T170000Z
-END:VEVENT
-END:VCALENDAR`;
+            const icsData = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Wedding Invitation//Hareb and Maitha',
+                'BEGIN:VEVENT',
+                'SUMMARY:حفل زفاف حارب وميثه',
+                'DESCRIPTION:نتشرف بدعوتكم لحضور حفل زفاف حارب وميثه من الساعة 5:00 مساءً إلى الساعة 8:00 مساءً في قاعة الخبيصي 1B.',
+                'LOCATION:قاعة الخبيصي 1B - https://maps.app.goo.gl/z57rX39xFPxHVwha6?g_st=iw',
+                'DTSTART:20261218T130000Z',
+                'DTEND:20261218T160000Z',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
 
             const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
             const link = document.createElement('a');
-            link.href = window.URL.createObjectURL(blob);
+            link.href = url;
             link.setAttribute('download', 'hareb-maitha-wedding.ics');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
         }
     </script>
 </body>
